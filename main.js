@@ -493,7 +493,8 @@ function sound() {
   if (!btn) return;
   const label = $(".sound-label", btn);
   const VOLUME = 0.45;
-  const a = new Audio("audio/christmas.mp3");   // <- put your track here
+  const MUSIC_FILE = "audio/christmas.mp3";   // <- change this if your file has a different name, e.g. "audio/theme.mp3"
+  const a = new Audio(MUSIC_FILE);
   a.loop = true; a.preload = "auto"; a.volume = 0;
   let on = false;
   const saved = () => { try { return localStorage.getItem("fs-sound"); } catch (_) { return null; } };
@@ -501,7 +502,7 @@ function sound() {
   // no file = no button, so visitors never see a broken control
   a.addEventListener("error", () => {
     btn.hidden = true;
-    console.warn("Music not found: add your track at audio/christmas.mp3");
+    console.warn("Music not found: add your track at " + MUSIC_FILE);
   });
 
   const fade = (v, d, done) => {
@@ -530,6 +531,13 @@ function sound() {
   $$(".next-btn, .wish-trigger").forEach((el) =>
     el.addEventListener("click", () => { if (!on && saved() !== "off") setOn(true, false); })
   );
+
+  // the first click or key press anywhere starts the music (unless they turned it off before)
+  const firstTouch = (e) => {
+    if (e.target?.closest?.(".sound-btn") || on || saved() === "off") return;
+    setOn(true, false);
+  };
+  ["pointerup", "keydown"].forEach((ev) => addEventListener(ev, firstTouch));
 
   // pause when the tab is hidden
   document.addEventListener("visibilitychange", () => {
