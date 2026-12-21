@@ -444,6 +444,7 @@ function finale() {
   const open = () => {
     if (isOpen) return;
     isOpen = true;
+    document.body.classList.add("finale-open");
     track("greeting-opened", "Opened the greeting");
     scene.style.visibility = "visible";
     sizeFw(); ctx.clearRect(0, 0, W, H);
@@ -473,6 +474,7 @@ function finale() {
   const close = () => {
     if (!isOpen) return;
     isOpen = false; captionsOn = false;
+    document.body.classList.remove("finale-open");
     capTag.textContent = capLine.textContent = "";
     tl?.kill(); clearInterval(slideTimer); clearInterval(cdTimer); cancelAnimationFrame(raf);
     shells = []; sparks = [];

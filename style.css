@@ -151,10 +151,6 @@ nav a{position:relative;font-size:.7rem;font-weight:500;letter-spacing:.08em;col
 }
 
 /* Next button */
-.next-btn{display:flex;align-items:center;gap:.8rem;padding:.85rem 1.5rem;color:var(--snow);background:rgba(16,23,34,.55);border:1px solid rgba(200,173,128,.45);border-radius:999px;font-size:.62rem;letter-spacing:.25em;cursor:pointer;transition:background .35s,color .35s,border-color .35s}
-.next-btn span:last-child{color:var(--champagne);transition:transform .6s,color .35s}
-.next-btn:hover{background:var(--champagne);color:#171c24;border-color:var(--champagne)}
-.next-btn:hover span:last-child{color:#171c24;transform:rotate(180deg)}
 
 /* Finale */
 .finale{position:fixed;inset:0;z-index:3;background:#000;opacity:0;visibility:hidden;overflow:hidden}
@@ -217,3 +213,30 @@ nav a{position:relative;font-size:.7rem;font-weight:500;letter-spacing:.08em;col
 .fireworks{z-index:2;pointer-events:none}
 .finale-panel{z-index:3}
 .finale-back{z-index:4}
+
+/* Phone layout fixes */
+@media (max-width:760px){
+  nav{padding:1.25rem var(--page-padding)}
+  .nav-logo{font-size:1.5rem;white-space:nowrap}
+  .nav-season{display:none}
+  .sound-btn{white-space:nowrap}
+  .hero{min-height:560px}
+  .hero-footer{justify-content:center;padding:1.25rem var(--page-padding) 1.5rem}
+  .hero-footer-left,.hero-footer-right{display:none}
+  .hero-footer-center{flex:none}
+  .wish-widget{left:var(--page-padding);right:var(--page-padding);bottom:5.75rem}
+  .wish-trigger{width:100%}
+  .wish-badge-arrow{margin-left:auto}
+  body.finale-open .wish-widget{opacity:0;pointer-events:none}
+}
+
+/* Eye-catching main button */
+.next-btn{position:relative;display:flex;align-items:center;gap:.75rem;padding:1rem 1.8rem;overflow:hidden;color:#171c24;background:linear-gradient(135deg,#ecd5a6,#c8ad80 55%,#b8955a);border:0;border-radius:999px;font-size:.7rem;font-weight:600;letter-spacing:.2em;white-space:nowrap;cursor:pointer;box-shadow:0 0 0 0 rgba(200,173,128,.55),0 10px 30px rgba(0,0,0,.4);animation:btnPulse 2.4s ease-out infinite;transition:transform .35s}
+.next-btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:btnShine 3.2s ease-in-out infinite}
+.next-btn:hover{transform:translateY(-3px) scale(1.04)}
+.next-btn:active{transform:scale(.97)}
+.gift-icon{width:1.3rem;height:1.3rem;flex:none;transform-origin:50% 90%;animation:giftWiggle 3.2s ease-in-out infinite}
+@keyframes btnPulse{0%{box-shadow:0 0 0 0 rgba(200,173,128,.55),0 10px 30px rgba(0,0,0,.4)}70%,100%{box-shadow:0 0 0 18px rgba(200,173,128,0),0 10px 30px rgba(0,0,0,.4)}}
+@keyframes btnShine{0%,55%{left:-60%}100%{left:130%}}
+@keyframes giftWiggle{0%,60%,100%{transform:rotate(0)}66%{transform:rotate(-10deg)}72%{transform:rotate(9deg)}78%{transform:rotate(-6deg)}84%{transform:rotate(4deg)}}
+@media (max-width:760px){.next-btn{font-size:.65rem;padding:.95rem 1.4rem;letter-spacing:.16em}}
